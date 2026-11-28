@@ -1,0 +1,24 @@
+COMMAND: npm run typecheck
+STARTED_AT: 2026-11-26T23:26:53.2988105-06:00
+--- STDOUT ---
+
+> campusgo-advanced@0.1.0 typecheck
+> npm run typecheck -w @campusgo/shared && npm run typecheck -w @campusgo/api && npm run typecheck -w @campusgo/web
+
+
+> @campusgo/shared@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @campusgo/api@0.1.0 typecheck
+> tsc -p tsconfig.all.json
+
+
+> @campusgo/web@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+--- STDERR ---
+
+EXIT_CODE: 0
+FINISHED_AT: 2026-11-26T23:27:00.3870307-06:00

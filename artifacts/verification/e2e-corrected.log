@@ -1,0 +1,96 @@
+COMMAND: npm run test:e2e
+STARTED_AT: 2026-11-26T23:19:50.0400021-06:00
+--- STDOUT ---
+
+> campusgo-advanced@0.1.0 test:e2e
+> npm run build -w @campusgo/shared && npm run build -w @campusgo/web && playwright test
+
+
+> @campusgo/shared@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @campusgo/web@0.1.0 build
+> tsc -p tsconfig.json --noEmit && vite build
+
+[36mvite v8.4.0 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 132 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.71 kB │ gzip:   0.40 kB
+dist/assets/index-ijmaYRn6.css   12.31 kB │ gzip:   3.68 kB
+dist/assets/index-GsTIn_Qy.js   368.00 kB │ gzip: 113.69 kB
+
+[32m✓ built in 179ms[39m
+
+Running 6 tests using 6 workers
+
+  ok 6 e2e\campusgo.spec.ts:217:1 › adjunta geolocalización solo tras la acción explícita del usuario (953ms)
+  ok 5 e2e\campusgo.spec.ts:225:1 › no pide permiso Push al cargar y reporta que el servidor no tiene VAPID (1.2s)
+  ok 2 e2e\campusgo.spec.ts:21:1 › consulta, busca, filtra y abre el detalle usando el API real (1.6s)
+  x  3 e2e\campusgo.spec.ts:162:1 › instala el Service Worker y vuelve a mostrar los avisos guardados offline (1.4s)
+  ok 1 e2e\campusgo.spec.ts:103:1 › retries the same report UUID when the server saved it but the response was lost (1.7s)
+  x  4 e2e\campusgo.spec.ts:38:1 › guarda un reporte offline, sincroniza una vez y confirma idempotencia del backend (30.1s)
+
+
+  1) e2e\campusgo.spec.ts:38:1 › guarda un reporte offline, sincroniza una vez y confirma idempotencia del backend 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForFunction: Test timeout of 30000ms exceeded.
+
+      16 |     await page.reload();
+      17 |   }
+    > 18 |   await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
+         |              ^
+      19 | }
+      20 |
+      21 | test('consulta, busca, filtra y abre el detalle usando el API real', async ({ page }) => {
+        at waitForControlledPage (C:\Users\asbed\Desktop\campusgo-advanced\e2e\campusgo.spec.ts:18:14)
+        at C:\Users\asbed\Desktop\campusgo-advanced\e2e\campusgo.spec.ts:47:3
+
+    Error Context: test-results\campusgo-guarda-un-reporte-260fc-ma-idempotencia-del-backend\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\campusgo-guarda-un-reporte-260fc-ma-idempotencia-del-backend\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\campusgo-guarda-un-reporte-260fc-ma-idempotencia-del-backend\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) e2e\campusgo.spec.ts:162:1 › instala el Service Worker y vuelve a mostrar los avisos guardados offline 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: undefined
+
+      181 |   expect(workerSource).not.toContain('__CAMPUSGO_');
+      182 |   const buildId = workerSource.match(/const BUILD_ID = "([0-9a-f-]+)";/)?.[1];
+    > 183 |   expect(buildId).toBeTruthy();
+          |                   ^
+      184 |   const appCacheNames = await page.evaluate(async () =>
+      185 |     (await caches.keys()).filter((key) => key.startsWith('campusgo:')),
+      186 |   );
+        at C:\Users\asbed\Desktop\campusgo-advanced\e2e\campusgo.spec.ts:183:19
+
+    Error Context: test-results\campusgo-instala-el-Servic-223ed-os-avisos-guardados-offline\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\campusgo-instala-el-Servic-223ed-os-avisos-guardados-offline\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\campusgo-instala-el-Servic-223ed-os-avisos-guardados-offline\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    e2e\campusgo.spec.ts:38:1 › guarda un reporte offline, sincroniza una vez y confirma idempotencia del backend 
+    e2e\campusgo.spec.ts:162:1 › instala el Service Worker y vuelve a mostrar los avisos guardados offline 
+  4 passed (35.1s)
+
+--- STDERR ---
+
+EXIT_CODE: 1
+FINISHED_AT: 2026-11-26T23:20:29.4506473-06:00

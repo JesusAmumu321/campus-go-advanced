@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+!artifacts/verification/*.log
+.DS_Store
+playwright-report/
+test-results/
+.vite/
+apps/api/data/

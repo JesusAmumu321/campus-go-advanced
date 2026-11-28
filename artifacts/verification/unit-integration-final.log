@@ -1,0 +1,41 @@
+COMMAND: npm test
+STARTED_AT: 2026-11-26T23:31:47.0827044-06:00
+--- STDOUT ---
+
+> campusgo-advanced@0.1.0 test
+> npm run test -w @campusgo/api && npm run test -w @campusgo/web
+
+
+> @campusgo/api@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/asbed/Desktop/campusgo-advanced/apps/api
+
+
+ Test Files  5 passed (5)
+      Tests  32 passed (32)
+   Start at  23:31:48
+   Duration  8.62s (tests 56%, setup 25%, import 18%, transform 1%)
+
+    Isolate  5 workers spawned · ~113ms startup each (spawn + environment, per file)
+             at least ~452ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+> @campusgo/web@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/asbed/Desktop/campusgo-advanced/apps/web
+
+
+ Test Files  6 passed (6)
+      Tests  17 passed (17)
+   Start at  23:31:57
+   Duration  1.67s (environment 70%, setup 16%, tests 6%, import 5%, transform 2%)
+
+
+--- STDERR ---
+
+EXIT_CODE: 0
+FINISHED_AT: 2026-11-26T23:31:59.2222251-06:00

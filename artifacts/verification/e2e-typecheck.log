@@ -1,0 +1,8 @@
+COMMAND: npx tsc --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --noFallthroughCasesInSwitch --noUncheckedIndexedAccess --noImplicitOverride --skipLibCheck --esModuleInterop --types node e2e/campusgo.spec.ts
+STARTED_AT: 2026-11-26T23:34:16.6899564-06:00
+--- STDOUT ---
+
+--- STDERR ---
+
+EXIT_CODE: 0
+FINISHED_AT: 2026-11-26T23:34:18.7299594-06:00

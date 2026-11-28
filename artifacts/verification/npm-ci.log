@@ -1,0 +1,10 @@
+ATTEMPT 1
+COMMAND: npm ci
+RESULT: npm was not started; Tee-Object failed during PowerShell parameter binding before the pipeline ran.
+CAPTURE_ERROR: Tee-Object parameter set could not be resolved.
+POWERSHELL_EXIT_CODE: 1
+
+ATTEMPT 2
+COMMAND: npm ci
+RESULT: Completed successfully with exit code 0. Installed 343 packages, audited 347 packages, and reported 0 vulnerabilities. npm warned that install scripts for esbuild@0.28.2 and mongodb-memory-server@11.4.0 were not approved by allowScripts.
+NOTE: Use npm-ci-final.log for the clean, complete stdout/stderr capture from the final npm ci validation.

@@ -1,0 +1,33 @@
+COMMAND: npm run typecheck
+STARTED_AT: 2026-11-26T23:24:34.3138254-06:00
+--- STDOUT ---
+
+> campusgo-advanced@0.1.0 typecheck
+> npm run typecheck -w @campusgo/shared && npm run typecheck -w @campusgo/api && npm run typecheck -w @campusgo/web
+
+
+> @campusgo/shared@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @campusgo/api@0.1.0 typecheck
+> tsc -p tsconfig.all.json
+
+
+> @campusgo/web@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+src/lib/geolocation.test.ts(19,9): error TS2741: Property 'toJSON' is missing in type '{ latitude: number; longitude: number; accuracy: number; altitude: null; altitudeAccuracy: null; heading: null; speed: null; }' but required in type 'GeolocationCoordinates'.
+src/lib/geolocation.test.ts(55,7): error TS2723: Cannot invoke an object which is possibly 'null' or 'undefined'.
+
+--- STDERR ---
+npm error Lifecycle script `typecheck` failed with error:
+npm error code 2
+npm error path C:\Users\asbed\Desktop\campusgo-advanced\apps\web
+npm error workspace @campusgo/web@0.1.0
+npm error location C:\Users\asbed\Desktop\campusgo-advanced\apps\web
+npm error command failed
+npm error command C:\windows\system32\cmd.exe /d /s /c tsc -p tsconfig.json --noEmit
+
+EXIT_CODE: 2
+FINISHED_AT: 2026-11-26T23:24:43.4358993-06:00

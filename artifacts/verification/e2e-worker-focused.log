@@ -1,0 +1,37 @@
+COMMAND: npm run test:e2e -- --grep offline
+STARTED_AT: 2026-11-26T23:21:03.8750283-06:00
+--- STDOUT ---
+
+> campusgo-advanced@0.1.0 test:e2e
+> npm run build -w @campusgo/shared && npm run build -w @campusgo/web && playwright test --grep offline
+
+
+> @campusgo/shared@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @campusgo/web@0.1.0 build
+> tsc -p tsconfig.json --noEmit && vite build
+
+[36mvite v8.4.0 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 132 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.71 kB │ gzip:   0.40 kB
+dist/assets/index-ijmaYRn6.css   12.31 kB │ gzip:   3.68 kB
+dist/assets/index-GsTIn_Qy.js   368.00 kB │ gzip: 113.69 kB
+
+[32m✓ built in 174ms[39m
+
+Running 2 tests using 2 workers
+
+  ok 2 e2e\campusgo.spec.ts:164:1 › instala el Service Worker y vuelve a mostrar los avisos guardados offline (758ms)
+  ok 1 e2e\campusgo.spec.ts:40:1 › guarda un reporte offline, sincroniza una vez y confirma idempotencia del backend (957ms)
+
+  2 passed (5.7s)
+
+--- STDERR ---
+
+EXIT_CODE: 0
+FINISHED_AT: 2026-11-26T23:21:13.9818578-06:00

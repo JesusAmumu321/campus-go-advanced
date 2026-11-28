@@ -1,0 +1,20 @@
+COMMAND: npm ci
+STARTED_AT: 2026-11-26T23:23:06.3972751-06:00
+--- STDOUT ---
+
+added 343 packages, and audited 347 packages in 58s
+
+73 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+--- STDERR ---
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts   mongodb-memory-server@11.4.0 (postinstall: node ./postinstall.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+EXIT_CODE: 0
+FINISHED_AT: 2026-11-26T23:24:05.9354883-06:00

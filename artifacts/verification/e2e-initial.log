@@ -1,0 +1,132 @@
+COMMAND: npm run test:e2e
+STARTED_AT: 2026-11-26T23:18:54.8862206-06:00
+--- STDOUT ---
+
+> campusgo-advanced@0.1.0 test:e2e
+> npm run build -w @campusgo/shared && npm run build -w @campusgo/web && playwright test
+
+
+> @campusgo/shared@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @campusgo/web@0.1.0 build
+> tsc -p tsconfig.json --noEmit && vite build
+
+[36mvite v8.4.0 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 132 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.71 kB │ gzip:   0.40 kB
+dist/assets/index-ijmaYRn6.css   12.31 kB │ gzip:   3.68 kB
+dist/assets/index-GsTIn_Qy.js   368.00 kB │ gzip: 113.69 kB
+
+[32m✓ built in 173ms[39m
+
+Running 6 tests using 6 workers
+
+  ok 4 e2e\campusgo.spec.ts:206:1 › adjunta geolocalización solo tras la acción explícita del usuario (991ms)
+  ok 6 e2e\campusgo.spec.ts:214:1 › no pide permiso Push al cargar y reporta que el servidor no tiene VAPID (892ms)
+  ok 2 e2e\campusgo.spec.ts:10:1 › consulta, busca, filtra y abre el detalle usando el API real (1.5s)
+  x  1 e2e\campusgo.spec.ts:92:1 › retries the same report UUID when the server saved it but the response was lost (1.6s)
+  x  3 e2e\campusgo.spec.ts:27:1 › guarda un reporte offline, sincroniza una vez y confirma idempotencia del backend (30.1s)
+  x  5 e2e\campusgo.spec.ts:151:1 › instala el Service Worker y vuelve a mostrar los avisos guardados offline (30.1s)
+
+
+  1) e2e\campusgo.spec.ts:27:1 › guarda un reporte offline, sincroniza una vez y confirma idempotencia del backend 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForFunction: Test timeout of 30000ms exceeded.
+
+      34 |
+      35 |   await page.goto('/report');
+    > 36 |   await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
+         |              ^
+      37 |   await context.setOffline(true);
+      38 |   await page.getByLabel('Título del reporte').fill('Banca dañada');
+      39 |   await page.getByLabel('Categoría').selectOption({ label: 'Mobiliario' });
+        at C:\Users\asbed\Desktop\campusgo-advanced\e2e\campusgo.spec.ts:36:14
+
+    Error Context: test-results\campusgo-guarda-un-reporte-260fc-ma-idempotencia-del-backend\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\campusgo-guarda-un-reporte-260fc-ma-idempotencia-del-backend\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\campusgo-guarda-un-reporte-260fc-ma-idempotencia-del-backend\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) e2e\campusgo.spec.ts:92:1 › retries the same report UUID when the server saved it but the response was lost 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('status')
+    Expected substring: "Reporte guardado en este dispositivo, pero no se sincronizó"
+    Error: strict mode violation: getByRole('status') resolved to 2 elements:
+        1) <span role="status" class="connection is-online">…</span> aka getByText('En línea')
+        2) <p role="status" class="notice notice-success">…</p> aka getByText('Reporte guardado en este')
+
+    Call log:
+      - Expect "toContainText" getByRole('status') with timeout 5000ms
+      - waiting for getByRole('status')
+        3 × locator resolved to <span role="status" class="connection is-online">…</span>
+          - unexpected value "En línea"
+
+
+      130 |   await page.getByLabel('Descripción').fill('La puerta de acceso necesita revisión.');
+      131 |   await page.getByRole('button', { name: 'Enviar reporte' }).click();
+    > 132 |   await expect(page.getByRole('status')).toContainText(
+          |                                          ^
+      133 |     'Reporte guardado en este dispositivo, pero no se sincronizó',
+      134 |   );
+      135 |
+        at C:\Users\asbed\Desktop\campusgo-advanced\e2e\campusgo.spec.ts:132:42
+
+    Error Context: test-results\campusgo-retries-the-same--370e0-t-but-the-response-was-lost\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\campusgo-retries-the-same--370e0-t-but-the-response-was-lost\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\campusgo-retries-the-same--370e0-t-but-the-response-was-lost\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) e2e\campusgo.spec.ts:151:1 › instala el Service Worker y vuelve a mostrar los avisos guardados offline 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.waitForFunction: Test timeout of 30000ms exceeded.
+
+      152 |   await page.goto('/');
+      153 |   await expect(page.getByRole('heading', { name: '[DEMO] Welcome to CampusGo Advanced' })).toBeVisible();
+    > 154 |   await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
+          |              ^
+      155 |
+      156 |   const manifestResponse = await page.request.get('/manifest.webmanifest');
+      157 |   expect(manifestResponse.ok()).toBeTruthy();
+        at C:\Users\asbed\Desktop\campusgo-advanced\e2e\campusgo.spec.ts:154:14
+
+    Error Context: test-results\campusgo-instala-el-Servic-223ed-os-avisos-guardados-offline\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\campusgo-instala-el-Servic-223ed-os-avisos-guardados-offline\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\campusgo-instala-el-Servic-223ed-os-avisos-guardados-offline\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    e2e\campusgo.spec.ts:27:1 › guarda un reporte offline, sincroniza una vez y confirma idempotencia del backend 
+    e2e\campusgo.spec.ts:92:1 › retries the same report UUID when the server saved it but the response was lost 
+    e2e\campusgo.spec.ts:151:1 › instala el Service Worker y vuelve a mostrar los avisos guardados offline 
+  3 passed (35.2s)
+
+--- STDERR ---
+
+EXIT_CODE: 1
+FINISHED_AT: 2026-11-26T23:19:34.2632031-06:00

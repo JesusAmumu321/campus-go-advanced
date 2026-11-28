@@ -1,0 +1,14 @@
+CampusGo Advanced final audit environment
+captured_at=2026-11-27
+os=Microsoft Windows NT 10.0.26300.0
+powershell=5.1.26100.9818
+architecture=X64
+node=v26.13.0
+npm=11.20.0
+node_engine_requirement=^20.19.0 || >=22.12.0
+working_directory=C:\Users\asbed\Desktop\campusgo-advanced
+git_metadata=No .git directory was present; git status/diff could not be verified.
+initial_dependency_state=Before npm ci, npm ls reported ELSPROBLEMS because node_modules/workspace links were absent. This is recorded as the initial pre-install state, not a final validation failure.
+final_dependency_state=npm ci completed with exit code 0; final installed tree is recorded in dependency-tree.log.
+install_warnings=esbuild@0.28.2 and mongodb-memory-server@11.4.0 install scripts were not approved by allowScripts; build, typecheck, unit/integration tests, and E2E tests subsequently passed.
+npm_audit=0 vulnerabilities reported by npm ci and npm audit.

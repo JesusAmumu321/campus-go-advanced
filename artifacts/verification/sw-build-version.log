@@ -1,0 +1,5 @@
+COMMAND: compare emitted Service Worker build IDs from two actual builds
+BUILD_ID_FROM_NPM_RUN_BUILD: f099dd41-195d-40de-baa2-c28a946a608b
+BUILD_ID_FROM_NPM_RUN_TEST_E2E: bffebf4f-1bd4-444b-bc6b-e36c7a872aab
+VERSIONS_DIFFER: True
+EXIT_CODE: 0

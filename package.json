@@ -1,0 +1,26 @@
+{
+  "name": "campusgo-advanced",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CampusGo Advanced - university announcements & incident reporting PWA (demo project)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @campusgo/shared && npm run build -w @campusgo/api && npm run build -w @campusgo/web",
+    "typecheck": "npm run typecheck -w @campusgo/shared && npm run typecheck -w @campusgo/api && npm run typecheck -w @campusgo/web",
+    "test": "npm run test -w @campusgo/api && npm run test -w @campusgo/web",
+    "test:e2e": "npm run build -w @campusgo/shared && npm run build -w @campusgo/web && playwright test",
+    "dev:api": "npm run dev -w @campusgo/api",
+    "dev:web": "npm run dev -w @campusgo/web",
+    "seed": "npm run seed -w @campusgo/api"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@playwright/test": "^1.57.0"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}

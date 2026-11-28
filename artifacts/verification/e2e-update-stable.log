@@ -1,0 +1,36 @@
+COMMAND: npm run test:e2e -- --grep clientes
+STARTED_AT: 2026-11-26T23:33:08.8315302-06:00
+--- STDOUT ---
+
+> campusgo-advanced@0.1.0 test:e2e
+> npm run build -w @campusgo/shared && npm run build -w @campusgo/web && playwright test --grep clientes
+
+
+> @campusgo/shared@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @campusgo/web@0.1.0 build
+> tsc -p tsconfig.json --noEmit && vite build
+
+[36mvite v8.4.0 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 132 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.71 kB │ gzip:   0.40 kB
+dist/assets/index-ijmaYRn6.css   12.31 kB │ gzip:   3.68 kB
+dist/assets/index-KLSmQWMp.js   368.17 kB │ gzip: 113.76 kB
+
+[32m✓ built in 170ms[39m
+
+Running 1 test using 1 worker
+
+  ok 1 e2e\campusgo.spec.ts:222:1 › espera clientes previos antes de activar una versión nueva del Service Worker (1.6s)
+
+  1 passed (6.3s)
+
+--- STDERR ---
+
+EXIT_CODE: 0
+FINISHED_AT: 2026-11-26T23:33:19.9481497-06:00

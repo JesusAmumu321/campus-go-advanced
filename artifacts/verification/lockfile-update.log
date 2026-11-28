@@ -1,0 +1,10 @@
+COMMAND: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+STARTED_AT: 2026-11-26T23:22:57.7805677-06:00
+--- STDOUT ---
+
+up to date in 491ms
+
+--- STDERR ---
+
+EXIT_CODE: 0
+FINISHED_AT: 2026-11-26T23:22:58.8132452-06:00

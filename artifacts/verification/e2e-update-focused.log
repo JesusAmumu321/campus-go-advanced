@@ -1,0 +1,65 @@
+COMMAND: npm run test:e2e -- --grep clientes
+STARTED_AT: 2026-11-26T23:27:04.5712326-06:00
+--- STDOUT ---
+
+> campusgo-advanced@0.1.0 test:e2e
+> npm run build -w @campusgo/shared && npm run build -w @campusgo/web && playwright test --grep clientes
+
+
+> @campusgo/shared@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @campusgo/web@0.1.0 build
+> tsc -p tsconfig.json --noEmit && vite build
+
+[36mvite v8.4.0 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 132 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.71 kB │ gzip:   0.40 kB
+dist/assets/index-ijmaYRn6.css   12.31 kB │ gzip:   3.68 kB
+dist/assets/index-KLSmQWMp.js   368.17 kB │ gzip: 113.76 kB
+
+[32m✓ built in 255ms[39m
+
+Running 1 test using 1 worker
+
+  x  1 e2e\campusgo.spec.ts:219:1 › espera clientes previos antes de activar una versión nueva del Service Worker (466ms)
+
+
+  1) e2e\campusgo.spec.ts:219:1 › espera clientes previos antes de activar una versión nueva del Service Worker 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 2
+    Received length: 1
+    Received array:  ["campusgo:%2F:a1bab096-e243-4e0e-bde4-4a513d167da3"]
+
+      246 |
+      247 |   const cachesWhileWaiting = await page.evaluate(() => caches.keys());
+    > 248 |   expect(cachesWhileWaiting.filter((name) => name.startsWith('campusgo:'))).toHaveLength(2);
+          |                                                                             ^
+      249 |   expect(cachesWhileWaiting).toContain('other-app:keep');
+      250 |
+      251 |   await page.goto('about:blank');
+        at C:\Users\asbed\Desktop\campusgo-advanced\e2e\campusgo.spec.ts:248:77
+
+    Error Context: test-results\campusgo-espera-clientes-p-dd189-ón-nueva-del-Service-Worker\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\campusgo-espera-clientes-p-dd189-ón-nueva-del-Service-Worker\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\campusgo-espera-clientes-p-dd189-ón-nueva-del-Service-Worker\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    e2e\campusgo.spec.ts:219:1 › espera clientes previos antes de activar una versión nueva del Service Worker 
+
+--- STDERR ---
+
+EXIT_CODE: 1
+FINISHED_AT: 2026-11-26T23:27:14.6888612-06:00

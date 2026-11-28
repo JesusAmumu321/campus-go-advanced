@@ -1,0 +1,38 @@
+COMMAND: npm test
+STARTED_AT: 2026-11-26T23:24:33.9794968-06:00
+--- STDOUT ---
+
+> campusgo-advanced@0.1.0 test
+> npm run test -w @campusgo/api && npm run test -w @campusgo/web
+
+
+> @campusgo/api@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/asbed/Desktop/campusgo-advanced/apps/api
+
+
+ Test Files  5 passed (5)
+      Tests  32 passed (32)
+   Start at  23:24:35
+   Duration  13.09s (tests 59%, setup 23%, import 15%, transform 2%)
+
+
+> @campusgo/web@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/asbed/Desktop/campusgo-advanced/apps/web
+
+
+ Test Files  6 passed (6)
+      Tests  17 passed (17)
+   Start at  23:24:49
+   Duration  2.28s (environment 70%, setup 15%, tests 5%, transform 5%, import 5%)
+
+
+--- STDERR ---
+
+EXIT_CODE: 0
+FINISHED_AT: 2026-11-26T23:24:52.1535321-06:00
