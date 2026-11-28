@@ -62,9 +62,9 @@ export function createPushRouter(config: AppConfig): Router {
 
   /** Send a real test notification to one explicitly selected subscription. */
   router.post('/test', limits.push, validateBody(pushTestSchema), async (req, res) => {
-    // if (config.env === 'production') {
-    //   throw new ApiError(403, 'PUSH_TEST_DISABLED', 'Test notifications are disabled in production.');
-    // }
+    if (config.env === 'production') {
+      throw new ApiError(403, 'PUSH_TEST_DISABLED', 'Test notifications are disabled in production.');
+    }
     requireVapid();
     const input = req.validatedBody as PushTestInput;
     const docs = await PushSubscriptionModel.find({ endpoint: input.endpoint }).exec();
